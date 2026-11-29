@@ -16,12 +16,30 @@ st.markdown("""
     background: linear-gradient(135deg, #07111f, #10253a);
     color: #f1f5f9;
 }
+
 [data-testid="stMetric"] {
     background: rgba(255,255,255,.06);
     padding: 18px;
     border: 1px solid #29445c;
     border-radius: 15px;
 }
+
+[data-testid="stMetricValue"],
+[data-testid="stMetricValue"] div,
+[data-testid="stMetricValue"] span {
+    color: #ffffff !important;
+}
+
+[data-testid="stMetricLabel"],
+[data-testid="stMetricLabel"] div,
+[data-testid="stMetricLabel"] span {
+    color: #f1f5f9 !important;
+}
+
+[data-testid="stMetricDelta"] {
+    color: #ffffff !important;
+}
+
 div.stButton > button {
     background: #00c896;
     color: #07111f;
@@ -29,6 +47,7 @@ div.stButton > button {
     font-weight: 700;
     border: 0;
 }
+
 h1, h2, h3 {
     color: #e7f5ff;
 }
@@ -124,7 +143,6 @@ Do not invent air quality data.
         timeout=30
     )
 
-    # Show detailed API error instead of generic HTTP error
     if not r.ok:
         raise RuntimeError(
             f"Groq API ({r.status_code}): {r.text}"
